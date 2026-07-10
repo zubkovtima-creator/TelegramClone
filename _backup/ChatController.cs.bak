@@ -1,0 +1,3 @@
+﻿if exist Messenger.API\Controllers\ChatController.cs (
+    copy Messenger.API\Controllers\ChatController.cs _backup\ChatController.cs.bak 2>nul
+)
