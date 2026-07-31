@@ -1,0 +1,55 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== ТЁМНАЯ ТЕМА (по умолчанию) ===== */
+:root,
+[data-theme="dark"] {
+  --bg-primary: #0e1621;
+  --bg-secondary: #17212b;
+  --bg-hover: #2b3b4a;
+  --bg-input: #2b3b4a;
+  --bg-modal: #17212b;
+  --bg-message-own: #5288c1;
+  --bg-message-other: #17212b;
+  --text-primary: #e8ebed;
+  --text-secondary: #7f8f9f;
+  --text-message-own: #ffffff;
+  --text-message-other: #e8ebed;
+  --border-color: #2b3b4a;
+  --accent: #5288c1;
+  --accent-hover: #4a7ab0;
+  --danger: #e74c3c;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --online: #2ecc71;
+}
+
+/* ===== СВЕТЛАЯ ТЕМА ===== */
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f0f2f5;
+  --bg-hover: #e4e6ea;
+  --bg-input: #e4e6ea;
+  --bg-modal: #ffffff;
+  --bg-message-own: #0084ff;
+  --bg-message-other: #e4e6ea;
+  --text-primary: #1a1a1a;
+  --text-secondary: #65676b;
+  --text-message-own: #ffffff;
+  --text-message-other: #1a1a1a;
+  --border-color: #e4e6ea;
+  --accent: #0084ff;
+  --accent-hover: #0073e6;
+  --danger: #e74c3c;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --online: #2ecc71;
+}
+
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}

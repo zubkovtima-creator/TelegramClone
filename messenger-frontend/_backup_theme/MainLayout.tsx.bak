@@ -1,0 +1,49 @@
+﻿import { useState, useCallback } from 'react';
+import { ChatList } from './ChatList';
+import { ChatWindow } from './ChatWindow';
+import { useAuthStore } from '../store/authStore';
+
+export function MainLayout() {
+  const [selectedChatId, setSelectedChatId] = useState<string | null>(null);
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const logout = useAuthStore((state) => state.logout);
+  const user = useAuthStore((state) => state.user);
+
+  const refreshChats = useCallback(() => {
+    setRefreshTrigger(prev => prev + 1);
+  }, []);
+
+  return (
+    <div className="flex h-screen w-full bg-[#0e1621] text-[#e8ebed]">
+      <div className="w-[380px] min-w-[380px] bg-[#17212b] border-r border-[#2b3b4a] flex flex-col">
+        <div className="p-3 border-b border-[#2b3b4a] flex justify-between items-center bg-[#17212b]">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-[#5288c1] flex items-center justify-center text-white font-bold text-lg">
+              {user?.username?.[0]?.toUpperCase() || 'U'}
+            </div>
+            <span className="font-semibold text-[#e8ebed]">{user?.username || 'User'}</span>
+          </div>
+          <button
+            onClick={logout}
+            className="text-sm text-[#7f8f9f] hover:text-[#e8ebed] transition"
+          >
+            Выйти
+          </button>
+        </div>
+        <div className="flex-1 overflow-hidden">
+          <ChatList 
+            onSelectChat={setSelectedChatId} 
+            selectedChatId={selectedChatId}
+            refreshTrigger={refreshTrigger}
+          />
+        </div>
+      </div>
+      <div className="flex-1 bg-[#0e1621]">
+        <ChatWindow 
+          chatId={selectedChatId} 
+          onMessageSent={refreshChats}
+        />
+      </div>
+    </div>
+  );
+}
